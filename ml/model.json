@@ -1,0 +1,1 @@
+{"name":"LogisticRegression","numSteps":1000,"learningRate":0.005,"numberClasses":1,"classifiers":[{"numSteps":1000,"learningRate":0.005,"weights":[[0.8888990086069669,0.267623678540137,1.1453777352675854]]}]}

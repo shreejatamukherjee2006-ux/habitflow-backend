@@ -1,4 +1,8 @@
 require("dotenv").config();
+
+// Use public DNS for MongoDB's "mongodb+srv" lookup — some routers/ISPs
+// refuse the SRV query Node needs (error: querySrv ECONNREFUSED).
+require("dns").setServers(["8.8.8.8", "1.1.1.1"]);
 const express  = require("express");
 const mongoose = require("mongoose");
 const cors     = require("cors");
@@ -17,6 +21,7 @@ if (MONGO_URI) {
     .catch(err => {
       dbMode = "local";
       console.warn("⚠️  MongoDB unavailable — using LOCAL file database");
+      console.warn("   Reason:", err.message);
     });
 } else {
   console.log("📁 No MONGO_URI — using LOCAL file database");
